@@ -1,6 +1,27 @@
-# SF Duo Native 0.9.7
+# SF Duo Native
 
-独立的 SwiftUI / WebKit / Core Text 阅读器。工程标识为 `com.sonw.sfduo`，最低 iOS 18。使用支持 Duo 的 Xcode 27.3 构建。
+SF Duo 是为 **[菠萝包轻小说](https://www.sfacg.com/)** 设计的非官方 iOS 阅读器，适配 iPhone Duo 的内外屏。支持单页和双页阅读、仿真卷页、离线缓存、字体导入与阅读主题。与菠萝包轻小说官方无隶属关系。登录、会员、购买和订阅均由官方处理。
+
+**[下载 v0.9.7 未签名 IPA](https://github.com/AzureSonw/SF-Duo-Native/releases/download/v0.9.7/SFDuo-0.9.7-unsigned.ipa)** · [所有版本](https://github.com/AzureSonw/SF-Duo-Native/releases)
+
+## 安装到 iPhone
+
+需要 iOS 18 或更高版本，以及 [Sideloadly](https://sideloadly.io/) 或其他能为 IPA 签名并安装到设备的侧载工具。未签名 IPA 无法直接点开安装。请下载 Release 中的 `.ipa`，源码压缩包供开发使用。
+
+### 使用 Sideloadly
+
+1. 在 Mac 或 Windows 电脑上从官网下载并安装 Sideloadly。用数据线连接 iPhone，解锁并按系统提示信任电脑。
+2. 把下载好的 IPA 拖入 Sideloadly，核对目标设备，输入用于签名的 Apple 账户，点击 **Start**。如需验证，请在本机按提示完成。请勿在 Issue 中提交密码、验证码或签名文件。
+3. 安装完成后，若提示开发者未受信任，在「设置 → 通用 → VPN 与设备管理」中核对并信任自己的开发者账户。若提示需要开发者模式，在「设置 → 隐私与安全性 → 开发者模式」中开启，按提示重启并确认。
+4. 打开 SF Duo，从「…」进入官方登录页。搜索作品并打开目录，选章阅读。进入阅读设置可调整字体、背景、翻页速度和角度。付费章节仍需相应的官方权限，请留意账号的自动订阅设置。
+
+**续签与升级**　免费 Apple 账户的签名通常有效 7 天。可开启 Sideloadly 的 Auto Refresh，并让电脑在到期前能连接设备。若应用过期无法打开，用原账户和相同的 App ID 重新签名覆盖安装。升级前先从后台关闭 SF Duo，保留原签名配置，不要卸载旧版，以免丢失本地阅读进度、缓存和导入字体。
+
+其他侧载工具请按其说明导入 IPA、签名并安装。切换工具可能改变应用标识，导致无法沿用本地数据。
+
+## 从源码构建
+
+在支持目标设备的 Mac 上用 Xcode 打开 `SFDuo.xcodeproj`，选择 `SFDuo` 方案。当前版本使用 Xcode 27.3，工程标识为 `com.sonw.sfduo`。在项目根目录运行 `./build-unsigned.sh` 可生成 `build/SFDuo-0.9.7-unsigned.ipa`。
 
 ## 阅读与导航
 
@@ -23,10 +44,6 @@
 - 「下载记录」在下载面板和离线章节里，写明每章的结果、图片尺寸和来源，以及切到后台、后台任务中止的时间，只存在本机，最多 400 行。
 - 调试参数：`-debug.catalog <html>` 用本地目录页，`-debug.page <html>` 用本地章节页代替下载的章节。
 - 使用持久化的 WKWebsiteDataStore。登录、验证、付费与订阅由 SF 官网处理。把页面已显示的章节段落排入原生阅读页。纯插图、登录、订阅及未识别页面保留官方网页。混排内容可以通过「查看官方原页」阅读插图。
-
-## 构建与更新
-
-在此目录运行 `./build-unsigned.sh`，生成 `build/SFDuo-0.9.7-unsigned.ipa`。在 Sideloadly 选择此包和原设备，使用原账号、原签名配置覆盖安装。保留 AutoRefresh。不要卸载原应用，以免丢失本地记录。原版备份在 backups 下，仅含工程、资源和原 IPA，不含手机数据。
 
 ## 回归检查
 
